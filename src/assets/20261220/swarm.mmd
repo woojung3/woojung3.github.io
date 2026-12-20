@@ -1,0 +1,11 @@
+flowchart TB
+    user["사용자"]
+    main["Main · Pi<br/>계획, 배정, 검토, 통합"]
+    coord["Coordinator<br/>작업자 기동, 연결 확인<br/>메시지 전달, 실행 상태 관리"]
+    user <-->|목표 · 판단 요청| main
+    main <-->|배정 · 제출물 확인| coord
+    coord <-->|작업 · 보고| a["Worker A · Pi<br/>구현"]
+    coord <-->|작업 · 보고| b["Worker B · Pi<br/>검토"]
+    a --- wa["Worktree A"]
+    b --- wb["Worktree B"]
+    coord --- log[("작업·대화<br/>원장")]

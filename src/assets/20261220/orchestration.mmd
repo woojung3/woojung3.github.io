@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph h["하네스 내부에서 조율"]
+        main["주 에이전트"]
+        main <--> a["조사 담당"]
+        main <--> b["검토 담당"]
+    end
+    subgraph outer["하네스 외부에서 조율"]
+        c["조율 프로그램"]
+        c <--> l["하네스 A<br/>조사 담당"]
+        c <--> r["하네스 B<br/>검토 담당"]
+    end
+    h ~~~ outer
+
+    style h fill:#edf4f8,stroke:#305e76,stroke-width:2.5px
+    style l fill:#edf4f8,stroke:#305e76,stroke-width:2.5px
+    style r fill:#edf4f8,stroke:#305e76,stroke-width:2.5px

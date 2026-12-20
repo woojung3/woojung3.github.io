@@ -1,0 +1,19 @@
+---
+config:
+  flowchart:
+    rankSpacing: 60
+---
+flowchart TB
+    subgraph a["에이전트"]
+        subgraph h["하네스"]
+            start["사용자 요청 접수<br/>설정 확인 · 입력 시 Hook"]
+            loop["지침 반영 (AGENTS.md 등)<br/>문맥 구성 · 모델 호출"]
+            tool["권한 확인 · 도구 실행<br/>실행 전후 Hook"]
+            start --> loop
+            tool -->|실행 결과| loop
+        end
+        loop --> m["모델"]
+        m -->|도구 사용 요청| tool
+    end
+    tool <-->|읽기 · 수정 · 시험| env["작업 환경"]
+    style h fill:#edf4f8,stroke:#305e76,stroke-width:2.5px

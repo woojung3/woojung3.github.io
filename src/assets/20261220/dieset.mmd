@@ -1,0 +1,7 @@
+flowchart TB
+    goal["제품에서 필요한 것"]
+    spec["소프트웨어 요구사항"]
+    goal --- spec
+    spec --- dev["설계와 구현"]
+    spec --- check["검증 항목"]
+    dev -.->|실행 결과| check
